@@ -1,4 +1,12 @@
-Save Pilot     Releases: https://github.com/Dimos11/Save-Pilot_GTA-6-mission-changer/releases
+# Save Pilot
+
+**[Download the Windows x64 ZIP](https://github.com/Dimos11/Save-Pilot_GTA-6-mission-changer/releases/download/v1.0.0-beta.1/Story-Pilot-v1.0.0-beta.1-win-x64.zip)** · [Release notes and checksum](https://github.com/Dimos11/Save-Pilot_GTA-6-mission-changer/releases/tag/v1.0.0-beta.1)
+
+Extract the complete ZIP before launching. The file paths below refer to that extracted folder.
+
+[How Save Pilot works](HOW-IT-WORKS.md) | [Windows source](source/StoryPilot.cs) | [Editing engine](engine/) | [Build instructions](source/BUILD.md) | [Credits](CREDITS.md)
+
+The repository contains the application source. The runtime and the two mission data files are supplied in the Windows ZIP. GitHub’s automatic source archives for this tag contain only the README and license. The Windows ZIP includes the source, build instructions and `HOW-IT-WORKS.md`.
 
 Save Pilot is an unofficial Windows editor for *Grand Theft Auto VI* story saves. Choose a mission, export an edited copy, and load it in a separate save slot. The editor runs locally and leaves your original file untouched.
 
@@ -9,7 +17,7 @@ Save Pilot is an unofficial Windows editor for *Grand Theft Auto VI* story saves
 
 ## Getting started
 
-On 64-bit Windows with .NET Framework 4.8, open **`Story Pilot.exe`**. The executable and window still use the name **Story Pilot**. Keep the `engine` and `runtime` folders beside the executable. Python and Node.js are bundled. No separate installation is needed.
+On 64-bit Windows with .NET Framework 4.8, open **`Story Pilot.exe`**. Keep the `engine` and `runtime` folders beside the executable. Python and Node.js are bundled. No separate installation is needed.
 
 1. Close the game and back up your saves.
 2. Click **Larp saves** to find local CNF-Larp-AMD saves, or click **Folder...** to choose a saves directory, profile, `SARC` slot, or version folder. You can also drag a file or folder onto the window.
@@ -49,7 +57,7 @@ Save Pilot checks the exported file, but only an in-game test can confirm that a
 
 ## Source and redistribution
 
-The Windows Forms source (`StoryPilot.cs`) and build icon are stored separately from this runnable folder. Include the corresponding source when distributing the program. The editing workflow is in [engine/pilot.py](engine/pilot.py).
+The Windows Forms source (`StoryPilot.cs`) and build icon are included in `source/`. Include the corresponding source when distributing the program. The editing workflow is in engine/pilot.py.
 
 > [!IMPORTANT]
 > Keep personal saves, exported copies, and key files private. See [Mission data and recovery checkpoints](#mission-data-and-recovery-checkpoints) for the origin and licensing of the two bundled data files.
@@ -62,26 +70,26 @@ The Windows Forms source (`StoryPilot.cs`) and build icon are stored separately 
 
 | File | Contribution |
 | --- | --- |
-| `StoryPilot.cs` | Windows interface, file and folder selection, slot picker, and export controls. The source is stored separately from this build of `Story Pilot.exe`. |
-| [pilot.py](engine/pilot.py) | Opens the selected save, runs the edit, verifies the result, and writes the new file. |
-| [missiongraph.py](engine/missiongraph.py) | Connects the story planner to the save engine, checks the active mission, and updates the load menu. |
-| [storytransfer.py](engine/storytransfer.py) | Handles checkpoint recovery and carries inventory and account records into the recovered save. |
-| [missionorder.py](engine/missionorder.py) | Contains experimental mission ordering helpers. |
-| [runner.js](engine/storygraph/runner.js) and [targets.json](engine/storygraph/targets.json) | Connect the local planner to Save Pilot and map mission IDs to story nodes. |
+| `StoryPilot.cs` | Windows interface, file and folder selection, slot picker, and export controls. The source is included in `source/`. |
+| pilot.py (`engine/pilot.py`) | Opens the selected save, runs the edit, verifies the result, and writes the new file. |
+| missiongraph.py (`engine/missiongraph.py`) | Connects the story planner to the save engine, checks the active mission, and updates the load menu. |
+| storytransfer.py (`engine/storytransfer.py`) | Handles checkpoint recovery and carries inventory and account records into the recovered save. |
+| missionorder.py (`engine/missionorder.py`) | Contains experimental mission ordering helpers. |
+| runner.js (`engine/storygraph/runner.js`) and targets.json (`engine/storygraph/targets.json`) | Connect the local planner to Save Pilot and map mission IDs to story nodes. |
 
 ### Story planner and data
 
-[Ethan Aldrich](https://github.com/0x000NULL) wrote the original [gta6-save-editor story planner](https://github.com/0x000NULL/gta6-save-editor/blob/main/storyskip.js). Save Pilot’s [storyskip.js](engine/storygraph/storyskip.js) adapts that code to preserve non-story records during rewinds. See the [MIT license](engine/storygraph/LICENSE) and [source notes](engine/storygraph/ORIGIN.txt).
+[Ethan Aldrich](https://github.com/0x000NULL) wrote the original [gta6-save-editor story planner](https://github.com/0x000NULL/gta6-save-editor/blob/main/storyskip.js). Save Pilot’s storyskip.js (`engine/storygraph/storyskip.js`) adapts that code to preserve non-story records during rewinds. See the MIT license (`engine/storygraph/LICENSE`) and source notes (`engine/storygraph/ORIGIN.txt`).
 
 ### Mission data and recovery checkpoints
 
-#### [`engine/storygraph/storyflow.json`](engine/storygraph/storyflow.json) · Story graph
+#### `engine/storygraph/storyflow.json` · Story graph
 
 Save Pilot uses the `STORYFLOW` dataset from the [live ViceHook save editor](https://vicehook.com/save-editor/editor.html), built from [Ethan Aldrich’s open-source gta6-save-editor](https://github.com/0x000NULL/gta6-save-editor). The graph describes mission progression for GTA VI on Xbox Series, build 1.0.2.1. Save Pilot uses it to determine which story events lead to the selected mission.
 
 The upstream project publishes its editor code under the MIT license. Its [README](https://github.com/0x000NULL/gta6-save-editor#readme) explains that the game-derived JSON and binary inputs are omitted from the source repository. We have not verified a separate redistribution license for the graph.
 
-#### [`engine/storypresets.zip`](engine/storypresets.zip) · Recovery archive
+#### `engine/storypresets.zip` · Recovery archive
 
 [**Dimos11**](https://github.com/Dimos11) supplied the unedited saves used to build this archive for Save Pilot. The project’s build script selected 13 checkpoints from those saves, cleared the inventory and financial ledger sections, and packaged the resulting records with an index. All 13 checkpoints were verified against the supplied saves.
 
@@ -103,22 +111,24 @@ The 24 Python files below match the Windows release of Save Garage 1.69.1 byte f
 | `featurelib.py`, `encsave.py`, `savekeys.py` | NotHGM — shared save-section helpers, encrypted image utilities, and section and field names. Save Pilot does not expose PS5 image editing. |
 | `money.py` | [CoreyLyu76](https://github.com/CoreyLyu76/gta6-save-editor) and NotHGM — money editing and save padding. |
 | `platforms.py` | NotHGM — profile and slot handling. ZIP validation and slot replacement include work adapted from [spk-c’s ViceHex](https://github.com/spk-c/ViceHex). Slot files follow [Noamb15’s gta6-ps5-to-victory](https://github.com/Noamb15/gta6-ps5-to-victory). |
-| `xboxsave.py` | NotHGM — save container support, including ASAV code ported from Noamb15’s MIT-licensed project. The [file header](engine/xboxsave.py) includes the original notice. |
+| `xboxsave.py` | NotHGM — save container support, including ASAV code ported from Noamb15’s MIT-licensed project. The file header (`engine/xboxsave.py`) includes the original notice. |
 | `savedit.py` | NotHGM — save editing helpers, including integration work credited to [expcodes](https://github.com/expcodes/save-garage). |
 | `completiondata.py` | NotHGM — stunt data, with classification data from [jeanropke’s GTAVIMap](https://jeanropke.github.io/GTAVIMap/). |
 | `moseslist.py`, `safehouse.py`, `socialposts.py`, `wymancars.py` | NotHGM — supporting modules for world and side activity records. |
 | `gamelabels.py`, `gamenames.py`, `hashnames.py`, `itemnames.py`, `statnames.py`, `weapontypes.py` | NotHGM — lookup tables and helpers for game labels, names, and identifiers. |
 | `meanings.py`, `textlabels.py` | Generated tables distributed with Save Garage. Their headers identify the generation scripts but do not name an individual author. |
 
-The original [Save Garage credits](CREDITS.md) list additional contributors and research sources across the upstream project.
+The original Save Garage credits (`CREDITS.md`) list additional contributors and research sources across the upstream project.
 
 ### Bundled software
 
-The Windows build includes [Python](runtime/LICENSE.txt) and [Node.js](runtime/NODE-LICENSE.txt). Their links open the bundled license notices. The Python [cryptography](runtime/Lib/site-packages/cryptography-44.0.3.dist-info/licenses/) and [CFFI](runtime/Lib/site-packages/cffi-2.1.1.dist-info/licenses/) projects provide additional runtime components.
+The Windows build includes Python (`runtime/LICENSE.txt`) and Node.js (`runtime/NODE-LICENSE.txt`). The Python cryptography (`runtime/Lib/site-packages/cryptography-44.0.3.dist-info/licenses/`) and CFFI (`runtime/Lib/site-packages/cffi-2.1.1.dist-info/licenses/`) projects provide additional runtime components.
 
 ## License
 
+The repository [LICENSE](LICENSE) corresponds to `LICENSE-AGPL.txt` in the Windows ZIP. The ZIP’s `LICENSE` contains the upstream GPLv3 text.
+
 - Original, standalone Save Pilot code is licensed under the [GNU Affero General Public License, version 3 only (AGPL-3.0-only)](https://www.gnu.org/licenses/agpl-3.0.html).
-- Inherited GPL code and modifications to it remain under the [GNU General Public License, version 3](LICENSE) and the [additional terms in NOTICE](NOTICE).
+- Inherited GPL code and modifications to it remain under the GNU General Public License, [version 3](LICENSE-GPL.txt) and the [additional terms in NOTICE](NOTICE).
 
 Save Pilot is independent of Rockstar Games and Take-Two Interactive and is neither endorsed nor sponsored by them.
