@@ -1,7 +1,7 @@
 # Save Pilot
 This repository was made with the assistance of ChatGPT Codex (Model GPT-6.3 Astra Medium effort)
 
-**SOME MISSIONS CURRENTLY DON'T WORK**
+**SOME MISSIONS CURRENTLY DON'T WORK (https://github.com/Dimos11/Save-Pilot_GTA-6-mission-changer/edit/main/README.md#mission-coverage-and-troubleshooting**
 
 **Map fog isn't cleared by changing the missions**
 
@@ -52,7 +52,7 @@ Skipping ahead can leave out rewards, contacts, or unlocks. Going back can leave
 
 ## Mission coverage and troubleshooting
 
-The picker excludes **Donnie's Drop**, **Moses**, **Daily Driver**, and the later recovery stage of **Dubious Provenance**.
+The picker excludes **Donnie's Drop**, **Moses**, **Daily Driver**, **Gone Fishing**, **Just a Scratch**, **Lab Fees**, **Unwanted Attention**, **Donnie's Drop**, **Day Release**, **Tourist Trap**, **Just Moved In**, **Moses**, **Daily Driver**, **Mami Knows Best**, **Safe Word**, **Dubious Provenance**, **Lawyer Up**, **Delivery Method**, **Doggie Bag**, **Operation Savage Glory** and the later recovery stage of **Dubious Provenance**.
 
 - **The save menu shows an earlier mission.** When the exact menu label is unknown, the editor uses an earlier milestone. Load the edited slot and check the available missions in-game.
 - **The mission does not start immediately.** You may need to travel to the marker, wait for a call, or switch characters. *What's in the Bag?* starts with Lucia at the beginning of the chapter.
