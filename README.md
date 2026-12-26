@@ -1,7 +1,7 @@
 # Save Pilot
 This repository was made with the assistance of ChatGPT Codex (Model GPT-6.3 Astra Medium effort)
 
-**SOME MISSIONS CURRENTLY DON'T WORK (https://github.com/Dimos11/Save-Pilot_GTA-6-mission-changer/edit/main/README.md#mission-coverage-and-troubleshooting**
+**SOME MISSIONS CURRENTLY DON'T WORK (https://github.com/Dimos11/Save-Pilot_GTA-6-mission-changer#mission-coverage-and-troubleshooting)**
 
 **Map fog isn't cleared by changing the missions**
 
