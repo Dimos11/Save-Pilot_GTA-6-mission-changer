@@ -1,7 +1,9 @@
 # Save Pilot
 This repository was made with the assistance of ChatGPT Codex (Model GPT-6.3 Astra Medium effort)
 
-**SOME STORIES CURRENTLY DON'T WORK**
+**SOME MISSIONS CURRENTLY DON'T WORK**
+
+**Map fog isn't cleared by changing the missions**
 
 **[Download the Windows x64 ZIP](https://github.com/Dimos11/Save-Pilot_GTA-6-mission-changer/releases/download/v1.0.0-beta.1/Story-Pilot-v1.0.0-beta.1-win-x64.zip)** · [Release notes and checksum](https://github.com/Dimos11/Save-Pilot_GTA-6-mission-changer/releases/tag/v1.0.0-beta.1)
 
